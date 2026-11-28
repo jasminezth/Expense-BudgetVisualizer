@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <!-- Tombol buat ganti mode gelap / terang -->
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <span class="theme-icon" id="themeIcon">🌙</span>
+      </button>
+      <p class="eyebrow">PERSONAL FINANCE TRACKER</p>
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <p class="subtitle">Keep track of your spending, one transaction at a time.</p>
+    </header>
+
+    <section class="balance-card" aria-label="Total balance">
+      <p class="balance-label">YOUR TOTAL BALANCE</p>
+      <p class="balance-amount" id="totalBalance">$0.00</p>
+      <p class="balance-note">Updates automatically when transactions change</p>
+    </section>
+
+    <!-- Form buat nambahin transaksi -->
+    <section class="form-card">
+      <h2>Add Transaction</h2>
+      <form id="expenseForm">
+        <div class="form-grid">
+          <label>
+            Item Name
+            <input id="itemName" type="text" placeholder="e.g. Lunch" maxlength="60" required>
+          </label>
+          <label>
+            Amount ($)
+            <input id="amount" type="number" placeholder="e.g. 12.50" min="0.01" step="0.01" required>
+          </label>
+          <label class="full-width">
+            Category
+            <select id="category" required>
+              <option value="">Choose a category</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Fun">Fun</option>
+            </select>
+          </label>
+        </div>
+        <button class="add-button" type="submit">+ Add Transaction</button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Panel buat bikin kategori sendiri -->
+    <section class="form-card">
+      <h2>Custom Categories</h2>
+      <div class="custom-category-row">
+        <input
+          id="newCategoryInput"
+          type="text"
+          placeholder="e.g. Healthcare"
+          maxlength="40"
+          aria-label="New category name"
+        >
+        <button class="add-category-button" id="addCategoryBtn" type="button">+ Add Category</button>
+      </div>
+      <p class="form-message" id="categoryMessage" role="status"></p>
+      <div id="customCategoryList" class="custom-category-tags"></div>
+    </section>
+
+    <section class="content-grid">
+      <!-- Bagian kiri: daftar transaksi -->
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Transactions</h2>
+            <p class="panel-subtitle">Your recent expenses</p>
+          </div>
+          <span class="count-badge" id="transactionCount">0 items</span>
+        </div>
+
+        <!-- Pilihan buat ngurutin daftar transaksi -->
+        <div class="sort-row">
+          <label class="sort-label" for="sortSelect">Sort by:</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="default">Default (Newest first)</option>
+            <option value="amount-asc">Amount: Lowest to Highest</option>
+            <option value="amount-desc">Amount: Highest to Lowest</option>
+            <option value="category-az">Category: A–Z</option>
+          </select>
+        </div>
+
+        <div id="transactionList" class="transaction-list">
+          <p class="empty-state">No transactions yet. Add your first one above.</p>
+        </div>
+      </section>
+
+      <!-- Bagian kanan: pie chart pengeluaran per kategori -->
+      <section class="panel chart-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Spending by Category</h2>
+            <p class="panel-subtitle">A breakdown of your expenses</p>
+          </div>
+        </div>
+        <div id="pieChart" class="pie-chart" role="img" aria-label="Spending by category chart"></div>
+        <div id="chartLegend" class="chart-legend"></div>
+        <p id="chartEmpty" class="chart-empty">Your chart will appear after you add a transaction.</p>
+      </section>
+    </section>
+
+    <footer>Expense &amp; Budget Visualizer <span>•</span> Your data is saved in this browser.</footer>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
