@@ -22,12 +22,6 @@ Struktur Folder
 - `css/style.css` : mengatur tampilan website.
 - `js/script.js` : mengatur fungsi dan fitur website.
 
-Cara Menjalankan
-1. Buka folder project.
-2. Buka file `index.html` menggunakan browser.
-3. Masukkan nama barang, jumlah uang, dan kategori.
-4. Klik tombol Add Transaction.
-5. Data transaksi akan muncul secara otomatis.
 
 Teknologi yang Digunakan
 - HTML
