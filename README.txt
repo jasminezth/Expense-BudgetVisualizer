@@ -1,19 +1,39 @@
-# Expense & Budget Visualizer
+Expense & Budget Visualizer
 
-## Folder structure
-- index.html
-- css/style.css (one CSS file)
-- js/script.js (one JavaScript file)
+Tentang Project
+Expense & Budget Visualizer adalah website sederhana yang dibuat untuk membantu pengguna mencatat dan melihat pengeluaran sehari-hari.
 
-## How to run
-1. Extract the ZIP file.
-2. Keep the folder structure unchanged.
-3. Open `index.html` in a modern browser.
-4. Enter an item name, amount, and category, then click **Add Transaction**.
-5. Use **Delete** to remove an item. The balance and chart update automatically.
+Website ini dibuat menggunakan HTML, CSS, dan JavaScript.
 
-## Notes
-- Uses plain HTML, CSS, and JavaScript (no framework and no backend).
-- Transactions are stored in the browser using Local Storage.
-- Amounts are displayed in USD to match the assignment example.
-- The pie chart uses CSS `conic-gradient`; no external chart library is needed.
+Fitur Website
+1. Menambahkan transaksi pengeluaran.
+2. Memilih kategori pengeluaran.
+3. Menambahkan kategori sendiri.
+4. Melihat daftar transaksi.
+5. Menghapus transaksi.
+6. Menghitung total pengeluaran secara otomatis.
+7. Melihat diagram pengeluaran berdasarkan kategori.
+8. Mengurutkan transaksi.
+9. Mengganti tampilan Light Mode dan Dark Mode.
+10. Menyimpan data menggunakan Local Storage.
+
+Struktur Folder
+- `index.html` : bagian utama website.
+- `css/style.css` : mengatur tampilan website.
+- `js/script.js` : mengatur fungsi dan fitur website.
+
+Cara Menjalankan
+1. Buka folder project.
+2. Buka file `index.html` menggunakan browser.
+3. Masukkan nama barang, jumlah uang, dan kategori.
+4. Klik tombol Add Transaction.
+5. Data transaksi akan muncul secara otomatis.
+
+Teknologi yang Digunakan
+- HTML
+- CSS
+- JavaScript
+- Local Storage API
+
+Catatan
+Project ini dibuat sebagai tugas pembelajaran. Semua data transaksi disimpan di browser menggunakan Local Storage.
